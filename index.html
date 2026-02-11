@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniAI – Schulprojekt</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+header {
+    background-color: #1e293b;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    color: #94a3b8;
+}
+
+nav {
+    background-color: #0f172a;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: #38bdf8;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.chatbox {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#chatOutput {
+    height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    background: #38bdf8;
+    cursor: pointer;
+}
+
+footer {
+    background-color: #1e293b;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>OmniAI</h1>
+    <p>Eine KI. Alle Antworten.</p>
+</header>
+
+<nav>
+    <a href="#chat">KI Chat</a>
+    <a href="#projekt">Über das Projekt</a>
+    <a href="#impressum">Impressum</a>
+    <a href="#datenschutz">Datenschutz</a>
+</nav>
+
+<section id="chat">
+    <h2>OmniAI Chat</h2>
+    <div class="chatbox">
+        <div id="chatOutput"></div>
+        <input type="text" id="userInput" placeholder="Stelle eine Frage...">
+        <button onclick="sendMessage()">Senden</button>
+    </div>
+</section>
+
+<section id="projekt">
+    <h2>Über das Projekt</h2>
+    <p>
+        OmniAI ist ein Schulprojekt von Adrian Leon (Klasse 10).
+        Die Website demonstriert eine selbst programmierte, regelbasierte KI,
+        die auf verschiedene Themen wie Schule, Gaming und Technik reagieren kann.
+    </p>
+</section>
+
+<section id="impressum">
+    <h2>Impressum</h2>
+    <p>
+        Angaben gemäß § 5 TMG<br><br>
+        Adrian Leon<br>
+        Schulprojekt – Klasse 10<br>
+        Deutschland<br><br>
+        Diese Website ist ein nicht-kommerzielles Schulprojekt.
+    </p>
+</section>
+
+<section id="datenschutz">
+    <h2>Datenschutz</h2>
+    <p>
+        Diese Website ist ein Schulprojekt. Es werden keine personenbezogenen Daten gespeichert oder verarbeitet.
+        Es werden keine Cookies oder Tracking-Dienste verwendet.
+        Beim Besuch der Seite können durch den Hosting-Anbieter automatisch technische Daten (z. B. IP-Adresse) erfasst werden.
+        Diese dienen ausschließlich der technischen Bereitstellung der Website.
+    </p>
+</section>
+
+<footer>
+    © 2026 Adrian Leon – OmniAI Schulprojekt
+</footer>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let output = document.getElementById("chatOutput");
+
+    let response = "Das habe ich leider nicht verstanden.";
+
+    if (input.includes("hallo")) {
+        response = "Hallo! Ich bin OmniAI, deine Schul-KI.";
+    }
+    else if (input.includes("mathe")) {
+        response = "Mathe-Tipp: Übung ist der Schlüssel! Verstehe zuerst das Prinzip, dann rechne Aufgaben.";
+    }
+    else if (input.includes("hausaufgaben")) {
+        response = "Plane deine Zeit gut ein und arbeite konzentriert in kurzen Blöcken.";
+    }
+    else if (input.includes("ki")) {
+        response = "KI bedeutet Künstliche Intelligenz. Sie kann Muster erkennen und Aufgaben automatisiert lösen.";
+    }
+    else if (input.includes("gaming")) {
+        response = "Gaming fördert Reaktionszeit und strategisches Denken – in Maßen natürlich!";
+    }
+    else if (input.includes("technik")) {
+        response = "Technik basiert auf Informatik, Elektronik und Logik – spannende Zukunftsbereiche!";
+    }
+
+    output.innerHTML += "<p><strong>Du:</strong> " + input + "</p>";
+    output.innerHTML += "<p><strong>OmniAI:</strong> " + response + "</p>";
+
+    document.getElementById("userInput").value = "";
+    output.scrollTop = output.scrollHeight;
+}
+</script>
+
+</body>
+</html>
